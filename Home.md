@@ -13,6 +13,12 @@ The game engine is written in "game_logic.v" file and you can use SW[0] to SW[7]
 The game automatically checks for win conditions and once someone wins the screen will show the winners colour. Player 1 is pink while Player 2s is green(Because they're coll colours.) which also will be the checkers colour. To run the game simply download all the codes, put it in the same folder,  adjust the pins if you're using a different board, then run it.
 ![](https://github.com/Sanaa35/ECE287_Connect_Four/blob/main/Screenshot%20(178).png)
 
+The VGA operates by coloring pixels at specific x, y coordinates with a given color. To create the grid appearance on the screen, the code segments the screen into 'tiles'. This is achieved by coloring the grid lines blue whenever either the x or y mod (40) (equivalent to x % 40) is less than 4. This approach effectively creates blue grid lines every 40 pixels, both horizontally and vertically, forming the grid.
+
+The game logic is centered around an array named game_board[7:0][5:0]. This array tracks the state of each tile, indicating whether it's empty or occupied by a checker from either player. The possible states are: 2'b00 for an empty tile, 2'b01 for a checker from player 1, and 2'b10 for a checker from player 2. These states are used for rendering the checkers on the screen and for determining the win condition in the game.
+
+The win_flag variable plays a key role in the game's flow. Initially set to 0, win_flag changes to 1 when a Connect Four is detected. Once this happens, the game switches its display to show only the winning player's color, abandoning the grid and checker renderings. This change in display effectively highlights the victory moment in the game. The rest of the game logic, including checker placements and win condition checks, should be straightforward to follow from the code.
+
 Problems and potential solutions:
 The only real problem for the current game is that the SW's are buggy. This could be due to my debounce having inadequate time in which case testing different times could yield better results. 
 
