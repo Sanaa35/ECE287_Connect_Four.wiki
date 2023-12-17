@@ -44,4 +44,5 @@ This shows me demoing it and showing 3 win conditions(upwards 4, horizontal 4, d
 # CITATIONS
 
 I DID NOT BUILD THE VGA I BORROWED IT. 
-Following is where I found it: https://github.com/hmcdougall/missile-command/wiki/E:-Conclusion
+Following is where I found the code: https://github.com/hmcdougall/missile-command
+Here is where they found it: https://github.com/hmcdougall/missile-command/wiki/E:-Conclusion
