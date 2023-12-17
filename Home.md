@@ -16,6 +16,25 @@ The game automatically checks for win conditions and once someone wins the scree
 Problems and potential solutions:
 The only real problem for the current game is that the SW's are buggy. This could be due to my debounce having inadequate time in which case testing different times could yield better results. 
 
-I create my grid alongside the checkers or lack thereof, hence a coding problem that kept popping up was that when a switch is flipped that entire column was coloured. Meaning the game_logic didn't stop after placing one checker and inputted the next players move as the same as the first instantly. Initial solution was introducing a checker_placed variable that would either allow or disallow if placing a checker was allowed by checking if a different switch was flipped or not. Sadly this meant that the players couldn't place checkers in the same column one after another. So I changed it to so that this switch must be flipped for a checker to be placed which ofcourse meant we were back to square one with whenever one SW[7] to SW[0] was flipped the entire column was coloured. Then I found the current solution where each player would be assigned a switch that need to be slipped for their respective checker is placed.  
+I create my grid alongside the checkers or lack thereof, hence a coding problem that kept popping up was that when a switch is flipped that entire column was coloured. Meaning the game_logic didn't stop after placing one checker and inputted the next players move as the same as the first instantly. Initial solution was introducing a checker_placed variable that would either allow or disallow if placing a checker was allowed by checking if a different switch was flipped or not. 
+
+Sadly this meant that the players couldn't place checkers in the same column one after another. So I changed it to so that this switch must be flipped for a checker to be placed which ofcourse meant we were back to square one with whenever one SW[7] to SW[0] was flipped the entire column was coloured. Then I found the current solution where each player would be assigned a switch that need to be slipped for their respective checker is placed.  
 
 Unimplemented ideas and possible executions
+
+Two main ideas was scrapped due to time mismanagement.
+* First being the idea to show texts. For example "PLAYER 1 WINS!". Wasn't able to put much time into it but here is how I would of done it: Create a 8x8 or 12x12 square modules and use them to divide up the screen to 'tiles'(This is very similar to how I mad the grid in the actual finished game) then you'll have a screen[i][j] with each tile being 8x8 or 12x12 or any other nxn that's useful. Then simply divide each letter into these squares and colour the corresponding tiles.
+
+* Second idea was to make the players choose the grid and how many checkers need to be connected to win. Using the first not implemented idea when the game resets we will show a screen with "COLUMN" "ROW" "WIN_CONDITION" on it. Each 3 having a number on top currently equal to 1. each number is connected to a button. Once that button is pressed the number goes up by 1 at a time, up to 12.Once the players are done they'll press the fourth(KEY[0]) and final button and if WIN_CONDITION is less than both ROW and COLUMN it will start the game.
+
+using CELL_WIDTH = 360 / COLUMN, CELL_HEIGHT = 240 / ROW we get each cells sizes. And GRID_LINE_WIDTH = ((360 % COLUMN) > (240 % ROW)) ? (360 % COLUMN) : (240 % ROW), then it should work as intended. Of course a few things will have change with WIN_CONDITION.
+
+Youtube Video
+https://www.youtube.com/watch?v=lVVKZBd7-AI
+
+This shows me demoing it and showing 3 win conditions(upwards 4, horizontal 4, diagonal upwards 4) with each player winning at least once and resetting it twice.
+
+CITATIONS
+
+I DID NOT BUILD THE VGA I BORROWED IT. 
+Following is where I found it: https://github.com/hmcdougall/missile-command/wiki/E:-Conclusion
